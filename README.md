@@ -1,5 +1,7 @@
 # TeamTask
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **Task management and project management software — source code and local demo.**
 
