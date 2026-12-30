@@ -1,5 +1,16 @@
 # TeamTask
 
+<!-- DS9-visitor-intro -->
+**Make the next task clear, not another meeting necessary.**
+
+Follow assigned work across the local task board, priority changes and completion states.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/teamtask/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Team Productivity** · Node.js · Express · SQLite · Portfolio case study
 
 > Collaborative task board with assignees, priorities and columns.
