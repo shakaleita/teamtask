@@ -2,6 +2,10 @@
 
 # TeamTask — إدارة المهام
 
+
+![مخطط آلية عمل TeamTask](docs/portfolio-cover.svg)
+
+
 **الحلول الرقمية 9 | حلول برمجية قابلة للاستكشاف**
 
 [النسخة الإنجليزية](README.md) · [تحميل الشفرة المصدرية](https://github.com/shakaleita/teamtask/archive/refs/heads/main.zip) · [نتائج الاختبارات](https://github.com/shakaleita/teamtask/actions)
