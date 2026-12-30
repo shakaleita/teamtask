@@ -1,5 +1,11 @@
 # TeamTask
 
+<!-- DS9-discovery -->
+**Task management and project management software — source code and local demo.**
+
+Task boards, assignment, priority and completion tracking. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **Make the next task clear, not another meeting necessary.**
 
