@@ -98,3 +98,21 @@ test('task creation requires real canonical due dates and bounded input',async t
  assert.equal((await json(base,'/api/tasks','POST',
    {title:'Leap day',due_date:'2032-02-29',priority:'high'}))[0],200);
 });
+
+
+test('atomic batch state changes reject stale records and preserve history',async t=>{
+ const {child,dir,base}=await start();
+ t.after(()=>{child.kill();rmSync(dir,{recursive:true,force:true})});
+ 
+ const [s,a]=await json(base,'/api/tasks','POST',{"title":"QA task"});
+ const [s2,b]=await json(base,'/api/tasks','POST',{"title":"QA task"});
+ assert.equal(s,200);assert.equal(s2,200);
+ const changes=[{id:a.lastInsertRowid,expected:'todo',next:'doing'},{id:b.lastInsertRowid,expected:'done',next:'doing'}];
+ assert.equal((await json(base,'/api/tasks/batch-status','POST',{changes}))[0],409);
+ assert.equal((await json(base,'/api/tasks/'+a.lastInsertRowid+'/history'))[1].length,0);
+ changes[1].expected='todo';
+ assert.deepEqual(await json(base,'/api/tasks/batch-status','POST',{changes}),[200,{processed:2,changed:2}]);
+ assert.equal((await json(base,'/api/tasks/'+a.lastInsertRowid+'/history'))[1].length,1);
+ assert.equal((await json(base,'/api/tasks/batch-status','POST',{changes}))[0],409);
+ assert.equal((await json(base,'/api/tasks/batch-status','POST',{changes:[changes[0],changes[0]]}))[0],400);
+});
